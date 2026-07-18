@@ -143,3 +143,17 @@
     font-size: 2rem;
   }
 }
+
+.CardMenu
+{
+width: 490px;
+height: 251px;
+padding: 5px;
+border-radius: 15px;
+margin: 20px;
+/* À l'intérieur de l'auto layout */
+flex: none;
+order: 0;
+flex-grow: 1;}
+
+

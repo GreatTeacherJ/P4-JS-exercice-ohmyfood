@@ -1,0 +1,258 @@
+/* ==========================================================================
+   RestaurantCard.module.css
+   Styles pour la grille de cartes restaurants (maquette Figma)
+   ==========================================================================
+   
+   Structure DOM visée :
+     <div.restaurantGrid>
+       <article.restaurantCard>
+         <div.cardImage>   ← background-image inline, contient le badge en absolute
+           <span.cardBadge> Nouveau </span>
+         </div>
+         <div.cardContent>
+           <div.cardInfo>
+             <h3.cardTitle>  Nom du restaurant
+             <p.cardLocation> Localisation
+           </div>
+           <div.cardHeart>  ← coeur absolute en bas à droite du cardContent
+             <svg.heartIcon> SVG coeur
+           </div>
+         </div>
+       </article>
+     </div>
+   
+   Pourquoi Flexbox/Grid plutôt que position:absolute (Figma) ?
+   → Les coordonnées "left/top %" de Figma sont rigides : elles supposent une taille
+     de conteneur fixe et cassent en responsive.
+   → Grid permet de décrire le layout en deux dimensions (colonnes + gap) sans
+     calculer manuellement chaque position.
+   → Les cartes ne nécessitent que du flux naturel (pas d'overlap entre elles), 
+     donc un simple grid 2 colonnes suffit.
+   → Le badge "Nouveau" et le coeur sont les SEULS éléments qui DOIVENT chevaucher
+     leur conteneur parent (absolute), tous les autres utilisent flexbox.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   GRILLE PRINCIPALE
+   Layout : 2 colonnes fixes, gap 100px colonnes / 50px lignes.
+   Sur petit écran (< 768px) : wrap en 1 colonne pour rester lisible.
+   -------------------------------------------------------------------------- */
+.restaurantGrid {
+  display: grid;
+  /*
+   * grid-template-columns: 1fr 1fr  <-- alternative à repeat(2, 1fr)
+   * Les colonnes partagent l'espace restant de manière égale.
+   * Pas de width fixe sur .restaurantGrid : elle s'adapte au parent (max-width: 1080px).
+   */
+  grid-template-columns: repeat(2, 1fr);
+  gap: 50px 100px;        /* 50px entre les rangées, 100px entre les colonnes */
+  justify-content: center; /* centre la grille si le conteneur est plus large */
+  width: 100%;
+  max-width: 1080px;      /* reproduit la largeur max de la maquette Figma */
+  margin: 0 auto;         /* centre horizontalement dans la page */
+}
+
+/* Responsive : 1 colonne sur tablette et mobile */
+@media (max-width: 768px) {
+  .restaurantGrid {
+    grid-template-columns: 1fr; /* wrap en 1 colonne : plus de 2 cartes par rangée */
+    gap: 30px 0;                 /* réduit l'espacement pour les petits écrans */
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CARTE INDIVIDUELLE
+   Shape : 490px de large, 251px de haut, coins arrondis 15px, ombre douce.
+   Le height est fixe pour correspondre à la maquette ; en responsive on rend
+   la hauteur fluide (min-height) pour s'adapter au contenu texte的长短.
+   -------------------------------------------------------------------------- */
+.restaurantCard {
+  display: flex;
+  flex-direction: column;  /* image au-dessus du contenu texte */
+  border-radius: 15px;
+  background: #ffffff;
+  overflow: hidden;         /* cache tout ce qui dépasse des coins arrondis */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* ombre telle que dans Figma */
+  width: 100%;
+  max-width: 490px;        /* limite la largeur de chaque carte à 490px */
+
+  /*
+   * Le height fixe (251px) est preserve sur desktop pour correspondre à la maquette.
+   * Sur mobile, on préfère une hauteur fluide pour que le contenu ne soit pas rogné.
+   */
+  height: 251px;
+}
+
+@media (max-width: 768px) {
+  .restaurantCard {
+    height: auto;    /* le contenu texte determine la hauteur */
+    min-height: 200px;
+    max-width: 100%; /* la carte prend toute la largeur disponible */
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ZONE IMAGE DE FOND (cardImage)
+   Hauteur ~157px (proche des 231px visibles dans Figma, ajusté pour le ratio 16:9).
+   L'image est appliquée en background-image inline via style={{backgroundImage:...}}.
+   overflow: hidden permet de masquer les coins arrondis de l'image.
+   -------------------------------------------------------------------------- */
+.cardImage {
+  position: relative; /* ancrage pour le badge absolute */
+  flex: 0 0 157px;     /* height fixe = 157px, ne gonfle pas */
+  background-size: cover;    /* recouvre entièrement la zone sans déformation */
+  background-position: center; /* centre l'image dans son conteneur */
+  background-repeat: no-repeat; /* une seule occurrence de l'image */
+  width: 100%;
+  background-color: #f0f0f0; /* couleur de remplacement pendant le chargement */
+}
+
+@media (max-width: 768px) {
+  .cardImage {
+    flex: 0 0 180px; /* un peu plus grand sur mobile pour que l'image soit visible */
+  }
+}
+
+/* --------------------------------------------------------------------------
+   BADGE "NOUVEAU" (cardBadge)
+   Positionné en absolute : décalé en haut à droite de la zone image.
+   Z-index : au-dessus de l'image mais sous le curseur de la souris.
+   Fond vert clair (#99E2D0) + texte vert foncé (#008766) = Accessibilité WCAG AA.
+   -------------------------------------------------------------------------- */
+.cardBadge {
+  position: absolute;    /* relative au .cardImage le plus proche */
+  top: 12px;             /* 12px du bord supérieur */
+  right: 12px;           /* 12px du bord droit */
+  z-index: 1;            /* au-dessus de l'image */
+
+  background-color: #99e2d0;
+  color: #008766;
+  font-size: 0.75rem;     /* ~12px — assez petit pour ne pas distraire */
+  font-weight: 700;
+  font-family: "Roboto", sans-serif;
+  padding: 5px 10px;
+  border-radius: 3px;
+
+  /* Empêche la sélection accidentelle au clic */
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   ZONE CONTENU TEXTE (cardContent)
+   Layout horizontal : info texte à gauche (flex: 1 = prend tout l'espace restant)
+   + coeur à droite (fixed width = 22px + padding pour ne pas déborder).
+   padding: 15px = espacé par rapport aux bords de la carte.
+   -------------------------------------------------------------------------- */
+.cardContent {
+  display: flex;
+  align-items: center;  /* centre verticalement le contenu (important si height fluide) */
+  padding: 15px 70px 15px 15px; /* padding droit plus grand pour laisser la place au coeur */
+  flex: 1;              /* remplit l'espace restant en dessous de l'image */
+  position: relative;   /* ancrage pour le coeur absolute */
+}
+
+@media (max-width: 768px) {
+  .cardContent {
+    padding: 12px 60px 12px 12px; /* ajuste le padding pour mobile */
+  }
+}
+
+/* --------------------------------------------------------------------------
+   INFO TEXTE (cardInfo + cardTitle + cardLocation)
+   Zone gauche : prend tout l'espace disponible (flex: 1) grâce à cardInfo.
+   Pas de position:absolute : le flux Flexbox suffit.
+   -------------------------------------------------------------------------- */
+.cardInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;         /* petit espacement vertical entre le nom et la localisation */
+  flex: 1;          /* occupe tout l'espace restant — pousse le coeur à droite */
+  min-width: 0;      /* permet au texte de passer à la ligne si trop long */
+}
+
+.cardTitle {
+  font-family: "Roboto", sans-serif;
+  font-size: 18px;
+  font-weight: 700;    /* Roboto 700 */
+  color: #101010;
+  margin: 0;           /* reset par défaut du navigateur */
+  line-height: 1.2;
+}
+
+.cardLocation {
+  font-family: "Roboto", sans-serif;
+  font-size: 17px;
+  font-weight: 300;    /* Roboto 300 = "light/thin" */
+  color: #101010;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* --------------------------------------------------------------------------
+   COEUR / FAVORIS (cardHeart)
+   Positionné en absolute : décalé en bas à droite de la zone contenu.
+   Le parent .cardContent a un padding-right assez grand pour éviter
+   que le coeur ne chevauche le texte (70px > 22px de l'icône + padding).
+   -------------------------------------------------------------------------- */
+.cardHeart {
+  position: absolute;
+  bottom: 15px;       /* aligné en bas de la zone contenu */
+  right: 15px;
+  z-index: 1;
+  cursor: pointer;     /* indique visuellement que c'est cliquable */
+}
+
+@media (max-width: 768px) {
+  .cardHeart {
+    bottom: 12px;
+    right: 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ICONE COEUR SVG (heartIcon + heartPath)
+   Par défaut : contour noir (stroke), transparent / fond nul.
+   Quand liked : l'intérieur est rempli avec le dégradé violet-rose.
+   -------------------------------------------------------------------------- */
+.heartIcon {
+  display: block; /* supprime l'espace inline réservé sous le SVG */
+  width: 22px;
+  height: 21px;
+  transition: transform 0.2s ease; /* légère animation au survol */
+}
+
+.heartIcon:hover {
+  transform: scale(1.15); /* effet de grossissement subtil au survol */
+}
+
+/* Chemin du coeur non liké : contour noir, transparent intérieur */
+.heartPath {
+  fill: transparent;
+  stroke: #101010;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Coeur liké : rempli avec le dégradé, pas de stroke (le gradient remplit déjà) */
+.heartLiked .heartPath {
+  fill: url(#heartGradient);
+  stroke: none;
+}
+
+/* Animation d'apparition (optionnel) : un léger "pop" quand on like */
+@keyframes heartPop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.heartLiked {
+  animation: heartPop 0.3s ease forwards;
+}
+
+/* Optionnel : forcer le rempli même quand la classe est appliquée au SVG
+   (au cas où le gradient ne se charge pas) */
+.heartIcon[style*="fill"] .heartPath {
+  fill: inherit;
+}
