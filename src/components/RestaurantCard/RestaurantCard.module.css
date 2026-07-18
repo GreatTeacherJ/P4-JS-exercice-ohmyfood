@@ -214,7 +214,24 @@
    Par défaut : contour noir (stroke), transparent / fond nul.
    Quand liked : l'intérieur est rempli avec le dégradé violet-rose.
    -------------------------------------------------------------------------- */
-.heartIcon {
+.heartButton {
+  /* Remove all native browser button styling */
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+
+  /* Restore pointer cursor since we removed default button behavior */
+  cursor: pointer;
+
+  /* Prevent unwanted sizing quirks from button's default display/box model */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+   .heartIcon {
   display: block; /* supprime l'espace inline réservé sous le SVG */
   width: 22px;
   height: 21px;
