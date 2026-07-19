@@ -7,7 +7,7 @@ import "@/app/styles.css";
 
 const restaurants = data.restaurants;
 
-const RestaurantCard = () => {
+const RestaurantCard = ({restaurant}) => {
   const NewRestaurant = (isNew) => {
     return <>{isNew ? <p>Nouveau</p> : null}</>;
   };
@@ -43,7 +43,7 @@ const RestaurantCard = () => {
 
   return (
     <>
-      {restaurants.map((restaurant) => (
+      
         <article className={styles.restaurantCard} key={restaurant.id}>
           <div
             className={styles.cardImage}
@@ -62,7 +62,7 @@ const RestaurantCard = () => {
             </div>
           </div>
         </article>
-      ))}
+      
     </>
   );
 };

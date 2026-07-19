@@ -3,6 +3,8 @@ import styles from "./page.module.css";
 import Steps from "@/components/Steps/Steps";
 import RestaurantCard from "@/components/RestaurantCard/RestaurandCard";
 
+import data from "@/data/restaurants.json";
+const restaurants = data.restaurants;
 
 export default function Home() {
   return (
@@ -27,7 +29,11 @@ export default function Home() {
           <h2>Restaurants</h2>
           
           <div className={styles.restaurantGrid}>
-            <RestaurantCard />
+            {restaurants.map((restaurant) => (
+              <RestaurantCard restaurant={restaurant}  key={restaurant.id} />          
+              
+              ))}
+            
           </div>
         </div>
       </section>
