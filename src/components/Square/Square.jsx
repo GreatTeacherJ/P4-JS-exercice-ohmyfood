@@ -2,7 +2,6 @@
 
 import styles from "@/components/Square/Square.module.css";
 import clsx from "clsx";
-import { useState, useEffect } from "react";
 
 /**
  * A single clickable cell in the reflex grid.
@@ -18,21 +17,10 @@ import { useState, useEffect } from "react";
 export default function Square({ id, activeIds, color, onClick }) {
   // includes() is O(n) here, but n stays small (<= 12 by design),
   // so this is negligible compared to a Set lookup for this scale.
-  //const isActive = activeIds.includes(id);
-
-const [isActive, setActiceCase] = useState(activeIds.includes(id))
-
-useEffect(() => {  setActiceCase(activeIds.includes(id))
-
-  
-})
-
+  const isActive = activeIds.includes(id);
 
   const handleClick = () => {
-    if (isActive){ 
-      onClick();
-    setActiceCase(false)
-  }
+    if (isActive) onClick(id);
   };
 
   return (

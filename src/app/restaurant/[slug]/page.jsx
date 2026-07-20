@@ -20,12 +20,12 @@ export default async function RestaurantPage({ params }) {
 
 if(!restaurant){
      notFound()
-
+}
   const menu = restaurant.menu;
   const category = Object.keys(menu);
 
 
-}
+
 
 
   return (
@@ -78,7 +78,7 @@ const DishType = ({ dishType, listDish }) => {
       {listDish.map((dish, index) => (
         // index is used purely for staggered CSS animation delay (data-index),
         // not as React's reconciliation key — dish.name serves as the stable key
-        <MenuItem key={dish.name} item={dish} index={index} />
+        <MenuItem key={dish.nom} item={dish} index={index} />
       ))}
     </section>
   );
