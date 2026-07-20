@@ -35,7 +35,7 @@
 .contentWrapper {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 2rem;
   position: relative;
 }
 
@@ -311,7 +311,7 @@
 
 @media (min-width: 768px) {
   .contentWrapper {
-    padding: 0 2rem;
+    padding: 0 20%;
   }
 
   .stepsContainer {

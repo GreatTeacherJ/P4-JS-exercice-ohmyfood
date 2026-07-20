@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import styles from "./RestaurantCard.module.css";
 import "@/app/styles.css";
+import Link from "next/link";
 
 /**
  * Displays a "New" badge if the restaurant is marked as new.
@@ -30,7 +31,7 @@ const NewRestaurant = ({ isNew }) => {
  * @param {string} props.restauName - The restaurant name, used as the localStorage key.
  * @returns {JSX.Element} A button displaying a filled or empty heart icon.
  */
-const Favoris = ({ restauName }) => {
+export const Favoris = ({ restauName }) => {
   // Default to false for SSR safety: localStorage doesn't exist on the server,
   // so we can't read the real value until the component mounts in the browser.
   const [liked, setLiked] = useState(false);
@@ -69,13 +70,13 @@ const Favoris = ({ restauName }) => {
       {liked ? (
         <img
           className={styles.heartIcon}
-          src="icons/IsLiked.svg"
+          src="/icons/IsLiked.svg"
           alt="heart for liked"
         />
       ) : (
         <img
           className={styles.heartIcon}
-          src="icons/NoLiked.svg"
+          src="/icons/NoLiked.svg"
           alt="heart for no liked"
         />
       )}
@@ -98,7 +99,7 @@ const Favoris = ({ restauName }) => {
  */
 const RestaurantCard = ({ restaurant }) => {
   return (
-    <>
+    <Link href={`/restaurant/${restaurant.slug}`} >
       <article className={styles.restaurantCard}>
         <div
           className={styles.cardImage}
@@ -117,7 +118,7 @@ const RestaurantCard = ({ restaurant }) => {
           </div>
         </div>
       </article>
-    </>
+    </Link>
   );
 };
 
