@@ -1,0 +1,116 @@
+/* Square.module.css */
+
+.notFoundContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  /* Dark gradient background: much more "current" than plain white/gray */
+  background: radial-gradient(circle at top, #1a1a2e 0%, #0f0f1a 100%);
+  color: #f5f5f5;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+.notFoundText {
+  flex-shrink: 0;
+  text-align: center;
+  padding: 2.5rem 1.5rem 1.5rem;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #a29bfe;
+  margin-bottom: 0.75rem;
+}
+
+.notFoundText h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin: 0.25rem 0;
+  /* Subtle gradient text: common "pro" touch in modern UIs */
+  background: linear-gradient(90deg, #ff6b6b, #a29bfe);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.notFoundText p {
+  color: #b0b0c0;
+  font-size: 0.95rem;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.scoreCard {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.25rem;
+  padding: 0.5rem 1.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  backdrop-filter: blur(6px); /* glassmorphism: frosted-glass feel */
+}
+
+.scoreLabel {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #888;
+}
+
+.scoreValue {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.gridDecor {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  gap: 3px;
+  padding: 1rem;
+}
+
+.gridCell {
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  /* Smooth transition so the active cell doesn't just "pop" harshly */
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.gridCell:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.active {
+  background-color: var(--cell-color, #4ecdc4);
+  /* Glow effect using the same dynamic color, for a "premium" feel */
+  box-shadow: 0 0 20px 2px var(--cell-color, #4ecdc4);
+  animation: pulse 0.6s ease-in-out infinite alternate;
+}
+
+.active:active {
+  transform: scale(0.9); /* tactile feedback on click */
+}
+
+@keyframes pulse {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.25);
+  }
+}
